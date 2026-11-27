@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sourajitvfx-hosting
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASS
+        generateValue: true
+    disk:
+      name: hosting-data
+      mountPath: /var/data
+      sizeGB: 1

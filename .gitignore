@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+uploads/
+venvs/
+logs/
+database.json
+_tmp_*.zip
